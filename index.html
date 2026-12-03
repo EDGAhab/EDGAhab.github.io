@@ -3,70 +3,248 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Feilian Huang</title>
-<meta name="description" content="Feilian Huang: AI software engineer and independent researcher working on AI evaluation, LLM systems, chip design automation, and maritime history.">
+<title>Feilian Huang | AI evaluation research</title>
+<meta name="description" content="Feilian Huang studies AI evaluation, LLM judges, peer review randomness, detector bias, hardware specification understanding, and maritime history.">
+<meta property="og:title" content="Feilian Huang | AI evaluation research">
+<meta property="og:description" content="Research on where AI judgment breaks, with reproducible numbers and checked citations.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://edgahab.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Manrope,sans-serif' font-size='28' font-weight='700' fill='white'%3EFH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#1a1d21; --muted:#5b6470; --accent:#0b5cad; --line:#e3e7ec; --bg:#fbfbfc; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
-  main { max-width:820px; margin:0 auto; padding:48px 24px 64px; }
-  h1 { font-size:2rem; margin:0 0 4px; }
-  .sub { color:var(--muted); margin:0 0 8px; }
-  .links a { margin-right:14px; }
-  a { color:var(--accent); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  h2 { font-size:1.15rem; margin:36px 0 10px; border-bottom:1px solid var(--line); padding-bottom:6px; }
-  .item { margin:0 0 14px; }
-  .item .t { font-weight:600; }
-  .meta { color:var(--muted); font-size:.92rem; }
-  footer { margin-top:48px; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); padding-top:12px; }
+  :root{
+    --ink:#111111; --muted:#5f666d; --accent:#0b5cad; --accent-dark:#084a8a;
+    --line:#e4e4e0; --bg:#f7f7f5; --surface:#ffffff; --soft:#f1f1ee;
+    --ease:cubic-bezier(0.22,1,0.36,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Manrope,sans-serif;color:var(--ink);background:var(--bg);line-height:24px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .skip{position:absolute;left:16px;top:-64px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:10}
+  .skip:focus{top:16px}
+  .navwrap{position:sticky;top:16px;z-index:5;padding:0 16px}
+  nav{max-width:1120px;margin:0 auto;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:16px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{font-size:16px;line-height:24px;font-weight:600;color:var(--ink)}
+  .navlinks{display:flex;gap:16px;flex-wrap:wrap}
+  .navlinks a{font-size:14px;line-height:20px;font-weight:600;color:var(--muted)}
+  .navlinks a:hover{color:var(--ink);text-decoration:none}
+  main{max-width:1120px;margin:0 auto;padding:64px 24px 80px}
+  .hero{padding:48px 0 64px}
+  .eyebrow{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+  h1{font-size:60px;line-height:60px;font-weight:600;max-width:680px;margin:0 0 24px;text-wrap:balance;background:linear-gradient(90deg,#000000,#666666);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:20px;line-height:28px;font-weight:500;color:var(--muted);max-width:680px;margin:0 0 32px;text-wrap:pretty}
+  .actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:0 0 40px}
+  .button{display:inline-block;background:var(--ink);color:#fff;font-size:16px;line-height:24px;font-weight:600;padding:8px 12px;border-radius:8px;transition:transform 300ms var(--ease),opacity 300ms var(--ease),background 300ms var(--ease)}
+  .button:hover{background:var(--accent-dark);text-decoration:none;transform:translateY(-2px)}
+  .button:active{transform:translateY(1px)}
+  .textlink{font-size:16px;line-height:24px;font-weight:600}
+  .proof{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:960px}
+  .proof div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .proof strong{display:block;font-size:30px;line-height:36px;font-weight:600;margin:0 0 8px}
+  .proof span{font-size:14px;line-height:20px;color:var(--muted)}
+  section{padding:64px 0 0}
+  h2{font-size:36px;line-height:40px;font-weight:600;margin:0 0 16px;text-wrap:balance}
+  .sectionintro{font-size:18px;line-height:28px;color:var(--muted);max-width:680px;margin:0 0 32px;text-wrap:pretty}
+  .tagline{background:var(--ink);border-radius:16px;padding:48px;margin:64px 0 0}
+  .tagline p{font-size:36px;line-height:40px;font-weight:600;max-width:680px;margin:0;color:#fff;text-wrap:balance}
+  .tagline .word{opacity:.3;transition:opacity 500ms var(--ease)}
+  .tagline .word.on{opacity:1}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;transition:transform 500ms var(--ease),opacity 500ms var(--ease)}
+  .card:hover{transform:translateY(-2px)}
+  .status{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:12px;line-height:16px;font-weight:600;color:var(--muted);margin:0 0 16px}
+  .card h3{font-size:20px;line-height:28px;font-weight:600;margin:0 0 12px;text-wrap:balance}
+  .card p{font-size:16px;line-height:24px;color:var(--muted);margin:0 0 16px;text-wrap:pretty}
+  .card .links{font-size:14px;line-height:20px;font-weight:600}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .step b{display:block;font-size:18px;line-height:28px;font-weight:600;margin:0 0 8px}
+  .step p{font-size:16px;line-height:24px;color:var(--muted);margin:0;text-wrap:pretty}
+  .plain{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .plain p{font-size:16px;line-height:24px;color:var(--muted);margin:0 0 16px;text-wrap:pretty}
+  .plain p:last-child{margin-bottom:0}
+  .linkrow{display:flex;gap:16px;flex-wrap:wrap;margin:24px 0 0}
+  .linkrow a{font-size:14px;line-height:20px;font-weight:600}
+  footer{margin:80px 0 0;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:24px;color:var(--muted);font-size:14px;line-height:20px}
+  .reveal{opacity:0;transform:translateY(32px);transition:opacity 700ms var(--ease),transform 700ms var(--ease)}
+  .reveal.in{opacity:1;transform:translateY(0)}
+  @media (max-width:720px){
+    main{padding:48px 16px 64px}
+    .hero{padding:32px 0 48px}
+    h1{font-size:36px;line-height:40px}
+    .lede{font-size:18px;line-height:28px}
+    .proof,.grid,.steps{grid-template-columns:1fr}
+    .tagline{padding:32px}
+    .tagline p{font-size:30px;line-height:36px}
+    nav{align-items:flex-start;flex-direction:column}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:opacity 300ms var(--ease)}
+    .tagline .word{opacity:1;transition:none}
+    .button,.card{transition:opacity 300ms var(--ease)}
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Feilian Huang</h1>
-  <p class="sub">AI software engineer and independent researcher, San Jose, California.</p>
-  <p>I work on how AI systems are evaluated and where their judgments break: peer review randomness, LLM judges, detector bias, and hardware specification understanding. I also write maritime history of the early American republic. Every number in my papers is generated by scripts and reproducible; every citation is checked against its source.</p>
-  <p class="links">
-    <a href="https://scholar.google.com/citations?user=hmfiG3cAAAAJ">Google Scholar</a>
-    <a href="https://github.com/EDGAhab">GitHub</a>
-    <a href="https://orcid.org/0009-0006-2214-0233">ORCID</a>
-    <a href="https://x.com/EDG_Clearlove77">X</a>
-    <a href="https://www.linkedin.com/in/feilian-huang-a6ba801a1">LinkedIn</a>
-  </p>
+<a class="skip" href="#main">Skip to content</a>
+<div class="navwrap">
+  <nav aria-label="Primary">
+    <a class="brand" href="#top">Feilian Huang</a>
+    <div class="navlinks">
+      <a href="#research">Research</a>
+      <a href="#method">Method</a>
+      <a href="#projects">Projects</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</div>
+<main id="main">
+  <header class="hero" id="top">
+    <p class="eyebrow">AI evaluation · LLM systems · chip design automation</p>
+    <h1>I study where<br>AI judgment breaks.</h1>
+    <p class="lede">I am Feilian Huang, an AI software engineer and independent researcher in San Jose. My work measures peer review randomness, LLM judge behavior, detector bias, and hardware specification understanding.</p>
+    <div class="actions">
+      <a class="button" href="#research">Read selected research</a>
+      <a class="textlink" href="https://scholar.google.com/citations?user=hmfiG3cAAAAJ">View Google Scholar</a>
+    </div>
+    <div class="proof" aria-label="Selected proof points">
+      <div><strong>36,113</strong><span>ICLR papers in the Review Lottery dataset</span></div>
+      <div><strong>383</strong><span>SpecRead questions across 10 OpenTitan IPs</span></div>
+      <div><strong>20</strong><span>looped language model papers audited</span></div>
+    </div>
+  </header>
 
-  <h2>Selected research</h2>
-  <div class="item"><span class="t">The Review Lottery: Estimating Two-Committee Disagreement from Public Peer Review Scores</span><br>
-  <span class="meta">Preprint, under review at Scientometrics. Two-committee disagreement estimated at 23 to 30 percent (k=2) from 36,113 ICLR papers and 134,912 reviews, 2017 to 2025.</span><br>
-  <a href="https://arxiv.org/abs/2610.06591">arXiv:2610.06591</a></div>
+  <div class="tagline reveal" aria-label="Research principle">
+    <p id="taglineText">Every number is generated by scripts. Every citation is checked against its source.</p>
+  </div>
 
-  <div class="item"><span class="t">SpecRead: A Benchmark for Hardware Specification Understanding</span><br>
-  <span class="meta">383 questions over 10 OpenTitan IPs: exact retrieval, cross-section reasoning, contradiction detection in mutated specs, and spec to RTL consistency.</span><br>
-  <a href="https://arxiv.org/abs/2609.33699">arXiv:2609.33699</a></div>
+  <section id="research" class="reveal">
+    <h2>Selected research</h2>
+    <p class="sectionintro">Each project starts from a measurable question, then reports the result the data supports, including results that cut against the first guess.</p>
+    <div class="grid">
+      <article class="card">
+        <span class="status">Under review</span>
+        <h3>The Review Lottery: Estimating Two Committee Disagreement from Public Peer Review Scores</h3>
+        <p>Two committee disagreement estimated at 23 to 30 percent for k equals 2, using 36,113 ICLR papers and 134,912 reviews from 2017 to 2025.</p>
+        <p class="links"><a href="https://arxiv.org/abs/2610.06591">arXiv:2610.06591</a></p>
+      </article>
+      <article class="card">
+        <span class="status">Preprint</span>
+        <h3>SpecRead: A Benchmark for Hardware Specification Understanding</h3>
+        <p>383 questions over 10 OpenTitan IPs, covering exact retrieval, cross section reasoning, contradiction detection in mutated specs, and spec to RTL consistency.</p>
+        <p class="links"><a href="https://arxiv.org/abs/2609.33699">arXiv:2609.33699</a></p>
+      </article>
+      <article class="card">
+        <span class="status">Under review</span>
+        <h3>Context Compaction for Long Horizon LLM Agents: A Survey</h3>
+        <p>A survey of context compaction methods for long horizon agents, with an open companion repository that keeps collecting new work.</p>
+        <p class="links"><a href="https://doi.org/10.5281/zenodo.23248704">Zenodo DOI</a> · <a href="https://github.com/EDGAhab/Awesome-Context-Compaction">GitHub</a></p>
+      </article>
+      <article class="card">
+        <span class="status">Under review</span>
+        <h3>Matched or Not? Auditing Looped Language Models</h3>
+        <p>An audit of 20 looped language model papers with a five dimension accounting framework and an eight item reporting checklist.</p>
+        <p class="links"><a href="https://doi.org/10.5281/zenodo.23245561">Zenodo DOI</a></p>
+      </article>
+      <article class="card">
+        <span class="status">Under review</span>
+        <h3>Unverified Foundations: AI Generated Mathematics and Verification Debt</h3>
+        <p>A longitudinal measurement of the backlog between AI generated mathematical results and human verification, using public data.</p>
+        <p class="links"><a href="https://github.com/EDGAhab/verification-debt">GitHub</a></p>
+      </article>
+      <article class="card">
+        <span class="status">Preprint</span>
+        <h3>When the Question Changes the Grade</h3>
+        <p>A paired benchmark and empirical audit of mathematical answer verifiers, built around matched questions whose wording changes the grading outcome.</p>
+        <p class="links"><a href="https://arxiv.org/abs/2612.00605">arXiv:2612.00605</a></p>
+      </article>
+    </div>
+  </section>
 
-  <div class="item"><span class="t">Context Compaction for Long-Horizon LLM Agents: A Survey</span><br>
-  <span class="meta">Survey of context compaction methods for long-horizon agents, with an open companion repository.</span><br>
-  <a href="https://doi.org/10.5281/zenodo.23248704">Zenodo DOI</a> · <a href="https://github.com/EDGAhab/Awesome-Context-Compaction">GitHub</a></div>
+  <section id="method" class="reveal">
+    <h2>How the work is checked</h2>
+    <p class="sectionintro">The standard is simple enough to audit from outside the project.</p>
+    <div class="steps">
+      <div class="step"><b>Numbers come from scripts</b><p>Tables and headline results are generated from repository code, not typed into the manuscript by hand.</p></div>
+      <div class="step"><b>Citations are opened</b><p>Each reference is checked against its source before it carries weight in an argument.</p></div>
+      <div class="step"><b>Negative results stay visible</b><p>When the data does not support the hoped for claim, the paper says so and shows the test.</p></div>
+    </div>
+  </section>
 
-  <div class="item"><span class="t">Matched or Not? Auditing Looped Language Models</span><br>
-  <span class="meta">Audit of 20 looped LM papers with a five-dimension accounting framework and an eight-item reporting checklist.</span><br>
-  <a href="https://doi.org/10.5281/zenodo.23245561">Zenodo DOI</a></div>
+  <section id="projects" class="reveal">
+    <h2>Open projects</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="status">In progress</span>
+        <h3>FileDrawerBench</h3>
+        <p>A conference paper and dataset measuring whether LLM benchmark results suffer publication bias.</p>
+      </article>
+      <article class="card">
+        <span class="status">Open data</span>
+        <h3>SpecRead dataset</h3>
+        <p>The public dataset behind the hardware specification benchmark, released for reuse and error analysis.</p>
+        <p class="links"><a href="https://huggingface.co/datasets/EDGAhab/SpecRead">Hugging Face</a></p>
+      </article>
+    </div>
+  </section>
 
-  <div class="item"><span class="t">Unverified Foundations: AI-Generated Mathematics and Verification Debt</span><br>
-  <span class="meta">Longitudinal measurement of the backlog between AI-generated mathematical results and human verification, using public data.</span><br>
-  <a href="https://github.com/EDGAhab/verification-debt">GitHub</a></div>
+  <section id="background" class="reveal">
+    <h2>Background</h2>
+    <div class="plain">
+      <p>M.S. in Computer Science, Johns Hopkins University, 2024. B.S. in Mathematics and Computer Science, Georgia Institute of Technology.</p>
+      <p>Currently an AI software engineer working on EDA and chip physical design tooling. Research listed here is independent and unrelated to employer work.</p>
+      <p>Reviewing: I welcome review invitations in LLM evaluation, peer review and scientometrics, benchmarking, and AI for EDA.</p>
+      <div class="linkrow">
+        <a href="https://github.com/EDGAhab">GitHub</a>
+        <a href="https://orcid.org/0009-0006-2214-0233">ORCID</a>
+        <a href="https://x.com/EDG_Clearlove77">X</a>
+        <a href="https://www.linkedin.com/in/feilian-huang-a6ba801a1">LinkedIn</a>
+      </div>
+    </div>
+  </section>
 
-  <h2>Open projects</h2>
-  <div class="item"><span class="t">FileDrawerBench</span><br>
-  <span class="meta">Conference paper and dataset measuring whether LLM benchmark results suffer publication bias.</span></div>
-  <div class="item"><span class="t">AI Math Grading Benchmark</span><br>
-  <span class="meta">Measuring how reliably AI systems grade mathematical work against human judgment.</span></div>
-
-  <h2>Background</h2>
-  <p>M.S. in Computer Science, Johns Hopkins University (2024). B.S. in Mathematics and Computer Science, Georgia Institute of Technology. Currently an AI software engineer working on EDA and chip physical design tooling. Research listed here is independent and unrelated to employer work.</p>
-
-  <p>Reviewing: I welcome review invitations in LLM evaluation, peer review and scientometrics, benchmarking, and AI for EDA.</p>
-  <footer>Contact: fffeilian@gmail.com · San Jose, CA</footer>
+  <footer id="contact">Contact: <a href="mailto:fffeilian@gmail.com">fffeilian@gmail.com</a> · San Jose, CA</footer>
 </main>
+<script>
+  const revealItems = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealItems.forEach((item) => revealObserver.observe(item));
+
+  const tagline = document.getElementById('taglineText');
+  const words = tagline.textContent.trim().split(/\s+/);
+  tagline.textContent = '';
+  words.forEach((word, index) => {
+    const span = document.createElement('span');
+    span.className = 'word';
+    span.textContent = word;
+    tagline.appendChild(span);
+    if (index < words.length - 1) tagline.appendChild(document.createTextNode(' '));
+  });
+  const wordObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const spans = tagline.querySelectorAll('.word');
+      spans.forEach((span, index) => {
+        window.setTimeout(() => span.classList.add('on'), index * 60);
+      });
+      wordObserver.disconnect();
+    });
+  }, { threshold: 0.35 });
+  wordObserver.observe(tagline);
+</script>
 </body>
 </html>
